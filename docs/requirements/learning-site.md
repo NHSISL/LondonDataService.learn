@@ -44,8 +44,8 @@ Version 1 is the whole site structure, with "Start here" and "Journey of a recor
   1. A GP practice or service records care in EMIS or TPP.
   2. The supplier's extract arrives as files in cloud storage.
   3. Files are loaded into raw Snowflake tables.
-  4. Sequenced: versions of each record are put in order.
-  5. Transformed: records are reshaped into OLIDS.
+  4. Sequenced: the latest version of each record is marked, data types are tidied and LDS identifiers are added.
+  5. Transformed: the latest version of each record is reshaped into OLIDS.
   6. Combined and enriched: suppliers are joined, and data from the Personal Demographics Service (PDS), property references (UPRN), the national data opt-out and terminology is added.
   7. Shared: each subscriber sees only the records allocated to it, through Snowflake data sharing.
 - **Intended journey (in development):** a separate, labelled section covers the newer repositories. `lds.core.engine` generates ingestion for each dataset from one settings file, giving the latest state and the full history of each record. `lds.transform.conformed` makes source data consistent. `lds.datapoints` holds shared definitions that produce standard facts about patients. `LondonDataService.Egress` is for sending data out. The section never reads as if these were live.

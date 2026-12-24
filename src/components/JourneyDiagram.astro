@@ -1,0 +1,128 @@
+---
+// The live journey from supplier to subscriber: one lane per supplier, then the steps they share.
+// It is built from real lists, so screen readers and phones get the same content as everyone else.
+const suppliers = [
+  { name: 'EMIS', services: 'GP practices' },
+  { name: 'TPP', services: 'GP practices, community and mental health services' },
+];
+
+const supplierSteps = [
+  { name: 'Received', result: 'Files in cloud storage' },
+  { name: 'Loaded', result: 'Raw tables' },
+  { name: 'Sequenced', result: 'Latest version marked' },
+  { name: 'Transformed', result: 'OLIDS shape' },
+];
+
+const sharedSteps = [
+  { name: 'Combined and enriched', result: 'Suppliers joined, extra information added' },
+  { name: 'Shared', result: 'Each subscriber sees its own records' },
+];
+---
+
+<figure>
+  <div class="lanes">
+    {
+      suppliers.map(({ name, services }) => (
+        <div>
+          <p class="supplier">
+            <strong>{name}</strong>
+            <span>{services}</span>
+          </p>
+          <ol>
+            {supplierSteps.map((step) => (
+              <li>
+                <strong>{step.name}</strong>
+                <span>{step.result}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+  <ol>
+    {
+      sharedSteps.map((step) => (
+        <li class="shared">
+          <strong>{step.name}</strong>
+          <span>{step.result}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>EMIS and TPP data follow the same steps separately, then come together.</figcaption>
+</figure>
+
+<style>
+  figure {
+    margin-inline: 0;
+  }
+
+  .lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* Starlight spaces out sibling elements; the diagram sets its own spacing. */
+  .lanes > *,
+  ol,
+  li {
+    margin: 0;
+  }
+
+  .lanes > * {
+    display: flex;
+    flex-direction: column;
+  }
+
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  .supplier,
+  li {
+    padding: 0.5rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .supplier {
+    flex-grow: 1;
+    background: var(--sl-color-gray-6);
+  }
+
+  .shared {
+    border-color: var(--sl-color-accent);
+  }
+
+  strong,
+  span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    font-size: var(--sl-text-sm);
+  }
+
+  li {
+    position: relative;
+    margin-top: 1.75rem;
+  }
+
+  /* The arrow is decoration: the empty text after the slash keeps it from being read out. */
+  li::before {
+    content: '↓' / '';
+    position: absolute;
+    inset: -1.75rem 0 auto;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-sm);
+  }
+</style>
