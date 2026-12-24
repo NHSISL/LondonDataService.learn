@@ -25,7 +25,14 @@ test('the list of pages is not empty', () => {
   expect(pages.length).toBeGreaterThan(10);
 });
 
+const releaseLabel = process.env.SITE_RELEASE ? `Release ${process.env.SITE_RELEASE}` : 'Unreleased version';
+
 for (const path of pages) {
+  test(`${path} shows its release`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByText(releaseLabel, { exact: true })).toBeVisible();
+  });
+
   test(`${path} links to the accessibility statement`, async ({ page }) => {
     await page.goto(path);
     await page.getByRole('link', { name: 'Accessibility statement' }).click();

@@ -89,7 +89,7 @@ Missing facts appear on the page as a visible `TODO`, and one command lists them
 ### Delivery
 
 - GitHub issues in this repository under the milestones "Version 1" and "After version 1". One pull request per issue, reviewed and merged by the owner.
-- The Pages workflow is started by hand until launch, then runs on every merge to `main`.
+- Publishing a GitHub release publishes the site from that release's tag, which must be `vX.Y.Z`, on `main` and in the changelog. Merging to `main` publishes nothing. Pre-releases are ignored. An earlier release can be published again by hand.
 
 ## Testing Decisions
 

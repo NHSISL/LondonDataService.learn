@@ -50,9 +50,7 @@ Search does not work here. To try it, run `npm run build` and then `npm run prev
 
 ## Publish the site
 
-Merging to `main` does not change the live site. Once the owner has agreed to publish, open **Actions > pages > Run workflow** and run it on `main`.
-
-[Issue 26](https://github.com/NHSISL/LondonDataService.learn/issues/26) will change this, so that the site is published from a numbered release.
+The live site is always built from a numbered release. Merging to `main` does not change it. See [Publish a release](CONTRIBUTING.md#publish-a-release).
 
 ## Licence
 
