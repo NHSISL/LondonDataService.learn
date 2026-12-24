@@ -1,0 +1,17 @@
+---
+// Shown on a page that is not written yet. The slot says what the page will cover.
+import { Aside } from '@astrojs/starlight/components';
+
+interface Props {
+  issue: number;
+}
+const { issue } = Astro.props;
+const href = `https://github.com/NHSISL/LondonDataService.learn/issues/${issue}`;
+---
+
+<Aside type="note" title="This page is not written yet">
+  <p>Follow its progress in <a href={href}>issue {issue} on GitHub</a>.</p>
+</Aside>
+
+<p>It will cover:</p>
+<slot />

@@ -8,6 +8,19 @@ Technical reference is in [LondonDataService.docs](https://github.com/NHSISL/Lon
 
 This repository is public. Never add patient data, credentials, account names, security details or staff names, in files, issues or pull requests.
 
+## Run the site
+
+You need the Node version in `.nvmrc`.
+
+```sh
+npm ci
+npm run dev      # open the address it prints
+npm run check    # everything the pull request check runs
+npm run todos    # list open TODOs
+```
+
+Links between pages must start with `/LondonDataService.learn/`, because that is where GitHub Pages will serve the site.
+
 ## Licence
 
 [AGPL-3.0](LICENSE). Logos are not covered by this licence and belong to their owners.
