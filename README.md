@@ -2,33 +2,57 @@
 
 A learning site for people joining London Data Service (LDS) data engineering: what LDS does, how the platform fits together, how to get set up, and how to make a first change.
 
-**Status:** being built; not published yet. See the [spec](docs/requirements/learning-site.md), the [open questions](docs/open-questions.md) and the [issues](https://github.com/NHSISL/LondonDataService.learn/issues).
+**Read the site:** <https://nhsisl.github.io/LondonDataService.learn/>
 
-Technical reference is in [LondonDataService.docs](https://github.com/NHSISL/LondonDataService.docs).
+**Status:** early version. Some pages are not written yet, and say so.
 
-This repository is public. Never add patient data, credentials, account names, security details or staff names, in files, issues or pull requests.
+| You want to | Go to |
+| --- | --- |
+| Change the site or add a page | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| See what is planned | [The spec](docs/requirements/learning-site.md) and [the issues](https://github.com/NHSISL/LondonDataService.learn/issues) |
+| See what we do not know yet | [Open questions](docs/open-questions.md) |
+| Look up a table, column or release | [LondonDataService.docs](https://github.com/NHSISL/LondonDataService.docs) |
 
-## Run the site
+## Run the site on your computer
 
-You need the Node version in `.nvmrc`.
+### 1. Install Git and Node
 
-```sh
-npm ci
-npm run dev      # open the address it prints
-npm run check    # everything the pull request check runs
-npm run todos    # list open TODOs
+On **Windows**, open PowerShell and run:
+
+```powershell
+winget install Git.Git
+winget install OpenJS.NodeJS.LTS
 ```
 
-The first time you run `npm run check`, install its test browser with `npx playwright install chromium`.
+Close PowerShell and open it again, then run `node --version`. It must start with `v26`, and be at least the version in [`.nvmrc`](.nvmrc).
 
-Links between pages must start with `/LondonDataService.learn/`, because that is where GitHub Pages will serve the site.
+On **Mac or Linux**, install Git and [nvm](https://github.com/nvm-sh/nvm). Once you have a copy of the site (step 2), run `nvm install` inside its folder to get the right version of Node.
+
+### 2. Get a copy of the site
+
+```sh
+git clone https://github.com/NHSISL/LondonDataService.learn.git
+cd LondonDataService.learn
+npm ci
+```
+
+`npm ci` installs the exact versions of the tools the site needs.
+
+### 3. Start it
+
+```sh
+npm run dev
+```
+
+Open the address it shows. The page updates when you save a file. Press `Ctrl+C` to stop.
+
+Search does not work here. To try it, run `npm run build` and then `npm run preview`.
 
 ## Publish the site
 
-Merging to `main` does not publish anything yet. To publish, once the owner has agreed:
+Merging to `main` does not change the live site. Once the owner has agreed to publish, open **Actions > pages > Run workflow** and run it on `main`.
 
-1. The first time only, a repository admin sets **Settings > Pages > Source** to **GitHub Actions**.
-1. Open **Actions > pages > Run workflow** and run it on `main`.
+[Issue 26](https://github.com/NHSISL/LondonDataService.learn/issues/26) will change this, so that the site is published from a numbered release.
 
 ## Licence
 
