@@ -1,0 +1,51 @@
+---
+title: Learn LDS data engineering
+description: Get started in London Data Service data engineering.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+This site helps you get started in London Data Service (LDS) data engineering. You need to know some SQL. You do not need to know dbt, Git, Snowflake or NHS data.
+
+The site is still being written. Pages that are not ready say so.
+
+<CardGrid>
+  <LinkCard
+    title="Start here"
+    description="What LDS does, how the team works, and your first week."
+    href="/LondonDataService.learn/start-here/what-lds-does/"
+  />
+  <LinkCard
+    title="Understand the platform"
+    description="How a record travels from its source to a subscriber."
+    href="/LondonDataService.learn/platform/journey-of-a-record/"
+  />
+  <LinkCard
+    title="Understand the data"
+    description="Where data comes from and what a row means."
+    href="/LondonDataService.learn/data/sources/"
+  />
+  <LinkCard
+    title="Get set up"
+    description="Git, dbt, Snowflake and your own computer."
+    href="/LondonDataService.learn/set-up/git-and-github/"
+  />
+  <LinkCard
+    title="First contribution"
+    description="One change, from a branch to a merged pull request."
+    href="/LondonDataService.learn/first-contribution/walkthrough/"
+  />
+  <LinkCard
+    title="How we build"
+    description="Repositories, naming, testing, versioning and review."
+    href="/LondonDataService.learn/how-we-build/repository-map/"
+  />
+  <LinkCard
+    title="Glossary and links"
+    description="What the words mean and where to read more."
+    href="/LondonDataService.learn/reference/glossary/"
+  />
+</CardGrid>
+
+Looking for table definitions or release notes? They are in the [LDS documentation](https://github.com/NHSISL/LondonDataService.docs).

@@ -1,0 +1,13 @@
+---
+// Marks a missing fact on the page. `npm run todos` lists every one.
+import { Aside } from '@astrojs/starlight/components';
+
+interface Props {
+  question: string;
+}
+const { question } = Astro.props;
+---
+
+<Aside type="caution" title="TODO: to be confirmed">
+  <p>{question}</p>
+</Aside>

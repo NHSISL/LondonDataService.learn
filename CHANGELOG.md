@@ -1,0 +1,10 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [semantic versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- The site structure, with a placeholder for every page, a visible `TODO` marker and `npm run todos` to list them (#1).
+- Checks on every pull request: internal links, types, and a scan for credentials, valid NHS numbers and Snowflake account addresses (#1).
