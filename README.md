@@ -23,6 +23,13 @@ The first time you run `npm run check`, install its test browser with `npx playw
 
 Links between pages must start with `/LondonDataService.learn/`, because that is where GitHub Pages will serve the site.
 
+## Publish the site
+
+Merging to `main` does not publish anything yet. To publish, once the owner has agreed:
+
+1. The first time only, a repository admin sets **Settings > Pages > Source** to **GitHub Actions**.
+1. Open **Actions > pages > Run workflow** and run it on `main`.
+
 ## Licence
 
 [AGPL-3.0](LICENSE). Logos are not covered by this licence and belong to their owners.
