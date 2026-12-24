@@ -3,12 +3,35 @@ title: What OLIDS is
 description: A short introduction to the One London Integrated Data Set.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
+The One London Integrated Data Set (OLIDS) is one set of tables that holds health data from different suppliers in the same shape. It is the main thing the London Data Service (LDS) produces.
 
-<Placeholder issue={5}>
+## Why it exists
 
-- what the One London Integrated Data Set (OLIDS) is
-- why data from different suppliers is put into one model
-- where to find its full documentation
+EMIS and TPP both record things like appointments, medicines and test results, but each has its own tables, column names and codes. Without OLIDS, you would have to write and test every query twice, once for each supplier.
 
-</Placeholder>
+With OLIDS, you write the query once. The tables and columns are the same whichever supplier the data came from. This is called a **common data model**.
+
+## What is in it
+
+| Kind of information | Example tables |
+| --- | --- |
+| People | `Person`, `Patient`, `Patient_Address` |
+| Care they received | `Encounter`, `Observation`, `Medication_Order` |
+| Appointments | `Appointment`, `Schedule` |
+| Who gave the care, and where | `Organisation`, `Practitioner`, `Location` |
+| What codes mean | `Concept`, `Concept_Map` |
+
+Many of the tables are based on [FHIR](https://hl7.org/fhir/), an international standard for exchanging health data.
+
+## Two things that catch people out
+
+**A patient is not the same as a person.** `Patient` means someone as one organisation knows them. A person who has used two organisations can have two `Patient` rows. `Person` brings them together.
+
+**The same thing can have different codes.** Suppliers use their own codes, and OLIDS keeps them. `Concept` describes each code, and `Concept_Map` links it to matching codes in other systems.
+
+## Where to find the detail
+
+The [LDS documentation](https://github.com/NHSISL/LondonDataService.docs/tree/main/OLIDS/Documentation) is the full reference. Start with:
+
+- [the list of tables](https://github.com/NHSISL/LondonDataService.docs/blob/main/OLIDS/Documentation/Schema/README.md), with every column
+- [release notes](https://github.com/NHSISL/LondonDataService.docs/tree/main/OLIDS/Release-notes), which say what changed and when

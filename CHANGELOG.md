@@ -9,5 +9,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A workflow that publishes the site to GitHub Pages, only when started by hand (#9).
 - The site structure, with a placeholder for every page, a visible `TODO` marker and `npm run todos` to list them (#1).
 - "Start here": what LDS does, how the team works, and a first-week checklist (#4).
+- "Journey of a record", with a diagram and a worked example, and "What OLIDS is" (#5).
 - Checks on every pull request: internal links, types, and a scan for credentials, valid NHS numbers and Snowflake account addresses (#1).
 - Browser checks on every pull request: search, phone layout, light and dark mode, and WCAG 2.2 AA accessibility rules (#2).

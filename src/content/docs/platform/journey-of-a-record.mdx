@@ -1,17 +1,89 @@
 ---
 title: Journey of a record
-description: How a record travels from its source to a subscriber.
+description: How a record travels from a GP practice to the organisations that use it.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
+import JourneyDiagram from '@components/JourneyDiagram.astro';
 import Todo from '@components/Todo.astro';
 
-<Placeholder issue={5}>
+This page follows one record through the London Data Service (LDS), from the GP practice that writes it to the organisation that uses it.
 
-- each step from source to subscriber
-- one diagram of the whole journey
-- where other kinds of data fit in
+<JourneyDiagram />
 
-</Placeholder>
+## The example
+
+A nurse at Made-up Surgery weighs a patient on Monday. The patient weighs 72 kg, but the nurse types 27 by mistake. On Tuesday the nurse notices and corrects it.
+
+The surgery, the patient and the reading are invented, and the tables below are much simpler than the real ones.
+
+## Step by step
+
+### 1. Received
+
+The surgery's computer system comes from a **supplier**: EMIS or TPP. The supplier sends LDS an **extract**, which is a set of files containing new and changed records. The files arrive in cloud storage.
+
+Our reading arrives twice: once as first typed, and again after the correction.
+
+### 2. Loaded
+
+The files are loaded into **raw** tables in Snowflake. Raw tables keep the data as the supplier sent it.
+
+| reading | weight_kg | received |
+| --- | --- | --- |
+| R1 | 27 | Monday |
+| R1 | 72 | Tuesday |
+
+There are two rows, but only one reading. If you counted rows here, you would get the wrong answer.
+
+### 3. Sequenced
+
+This step works out which row is the latest version of each record, and marks it. It also turns text into proper dates and numbers, and gives each record an LDS identifier.
+
+| reading | weight_kg | received | is_latest |
+| --- | --- | --- | --- |
+| R1 | 27 | Monday | false |
+| R1 | 72 | Tuesday | **true** |
+
+### 4. Transformed
+
+EMIS and TPP organise their data differently. This step reshapes both into the same tables: the One London Integrated Data Set (OLIDS). It uses the latest version of each record, so our reading is now one row in the `Observation` table, showing 72 kg.
+
+[What OLIDS is](/LondonDataService.learn/platform/what-is-olids/) explains more.
+
+### 5. Combined and enriched
+
+Until now, data from each supplier has been kept apart. This step puts it together, so an EMIS reading and a TPP reading sit in the same table.
+
+It also adds information that the supplier did not send:
+
+- **Who the person is.** The Personal Demographics Service (PDS) is the NHS's main record of names, addresses and NHS numbers. LDS uses it to recognise [records that belong to the same person](https://github.com/NHSISL/LondonDataService.docs/blob/main/OLIDS/Documentation/Source-transforms/patient-to-person.md).
+- **Which property an address is.** A Unique Property Reference Number (UPRN) identifies one property, however its address was typed.
+- **Whether the person has opted out.** The [national data opt-out](https://github.com/NHSISL/LondonDataService.docs/blob/main/OLIDS/Documentation/Schema/National_Data_Opt_Out.md) records people's choices about how their data is used beyond their own care.
+- **What the codes mean.** Clinical systems store codes rather than words. Terminology data gives their meaning.
+
+### 6. Shared
+
+An organisation that receives LDS data is called a **subscriber**. Subscribers use Snowflake's data sharing, which lets them query the data without LDS sending them a copy.
+
+Each subscriber sees only the records allocated to it. Identifiers are protected, and [agreed rules](https://github.com/NHSISL/LondonDataService.docs/blob/main/OLIDS/Documentation/Filtering-rules/filtering-rules.md) leave some records out.
+
+An analyst can now find our reading: one row, with the corrected value.
+
+## Where the code is
+
+| Steps | Repository |
+| --- | --- |
+| Loaded, sequenced and transformed, for EMIS | `LondonDataServices.Transform.EMIS_OLIDS` |
+| Loaded, sequenced and transformed, for TPP | `LondonDataServices.Transform.TPP_OLIDS` |
+| Combined and enriched, and shared | `LondonDataServices.Transform.OLIDS_Enrichment` |
+| Code that the other three all use | `LondonDataServices.OLIDS_Share` |
+
+These repositories are private, so you need to be given access to open them.
+
+## Other data
+
+- **Community and mental health:** LDS also receives data from several community and mental health services, mostly through TPP extracts.
+- **Medicus:** this is a newer GP system. LDS has agreed to add it, but its data is not in OLIDS yet.
+- **Commissioning data:** LDS also ingests commissioning data. This is information that NHS organisations use to plan and pay for care.
 
 <Todo question="Which commissioning datasets are live today, and how do they reach Snowflake?" />
