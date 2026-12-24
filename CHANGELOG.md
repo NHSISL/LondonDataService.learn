@@ -12,3 +12,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - "Start here": what LDS does, how the team works, and a first-week checklist (#4).
 - Checks on every pull request: internal links, types, and a scan for credentials, valid NHS numbers and Snowflake account addresses (#1).
 - Browser checks on every pull request: search, phone layout, light and dark mode, and WCAG 2.2 AA accessibility rules (#2).
+- An accessibility statement, linked from every page (#7).

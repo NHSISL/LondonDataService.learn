@@ -26,6 +26,13 @@ test('the list of pages is not empty', () => {
 });
 
 for (const path of pages) {
+  test(`${path} links to the accessibility statement`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Accessibility statement' }).click();
+    await expect(page).toHaveURL(/\/accessibility\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility statement');
+  });
+
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} passes accessibility checks in ${colorScheme} mode`, async ({ browser }) => {
       const context = await browser.newContext({ colorScheme });
