@@ -19,6 +19,8 @@ npm run check    # everything the pull request check runs
 npm run todos    # list open TODOs
 ```
 
+The first time you run `npm run check`, install its test browser with `npx playwright install chromium`.
+
 Links between pages must start with `/LondonDataService.learn/`, because that is where GitHub Pages will serve the site.
 
 ## Licence

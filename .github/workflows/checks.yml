@@ -37,3 +37,7 @@ jobs:
         run: npm run check:types
       - name: Build the site and check internal links
         run: npm run build
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+      - name: Check search, phone layout, dark mode and accessibility
+        run: npm run test:browser
