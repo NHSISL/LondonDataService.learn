@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 
@@ -9,6 +9,12 @@ export default defineConfig({
   // GitHub Pages serves the site under the repository name. Links between pages must include it.
   base: '/LondonDataService.learn',
   trailingSlash: 'always',
+  env: {
+    schema: {
+      // The release tag being published. Only the publishing workflow sets it.
+      SITE_RELEASE: envField.string({ context: 'server', access: 'public', optional: true }),
+    },
+  },
   integrations: [
     starlight({
       title: 'Learn LDS data engineering',

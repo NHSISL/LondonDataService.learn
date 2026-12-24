@@ -90,6 +90,18 @@ Then add the question to [docs/open-questions.md](docs/open-questions.md). When 
 - Make link text say where the link goes. Avoid "click here".
 - Give every image a text alternative. If a diagram can be made from real text, do that instead.
 
+## Publish a release
+
+Only the site owner decides when to publish. The bottom of each page shows which release the live site came from.
+
+1. Choose the next version number, such as `1.2.0`. Raise the last number for corrections, the middle one for new content, and the first one for a major change to the site.
+1. Open a pull request that adds a heading such as `## [1.2.0] - 2026-01-31` to [CHANGELOG.md](CHANGELOG.md), just below `## [Unreleased]`, so that the unreleased entries sit under it.
+1. Once it is merged, open **Releases > Draft a new release** on GitHub. Create the tag `v1.2.0` on `main`, and publish the release.
+
+The site is then published automatically. Publishing stops if the tag is not in the form `v1.2.0`, is not on `main`, or has no changelog entry. Pre-releases are never published.
+
+To go back to an earlier release, open **Actions > pages > Run workflow**, keep the branch as `main`, and enter its tag.
+
 ## Write clean code
 
 These apply to components, scripts, styles, tests and workflows:

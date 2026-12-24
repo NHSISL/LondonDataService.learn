@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - OneLondon logo and colours, in light and dark mode (#3).
-- A workflow that publishes the site to GitHub Pages, only when started by hand (#9).
+- A workflow that publishes the site to GitHub Pages from a numbered release, which each page shows (#9, #26).
 - "What we are building next": the parts of the platform that are in development (#6).
 - The site structure, with a placeholder for every page, a visible `TODO` marker and `npm run todos` to list them (#1).
 - "Start here": what LDS does, how the team works, and a first-week checklist (#4).
