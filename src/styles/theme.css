@@ -1,0 +1,47 @@
+/* OneLondon colours. The bright cyan is for decoration only: it is too pale for text. */
+:root {
+  --onelondon-teal: #004f69;
+  --onelondon-cyan: #00abcd;
+
+  /* Dark mode */
+  --sl-color-accent-low: #003f54;
+  --sl-color-accent: #00809f;
+  --sl-color-accent-high: #a6e1ee;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d5edf4;
+  --sl-color-accent: var(--onelondon-teal);
+  --sl-color-accent-high: #003f54;
+}
+
+:root[data-theme='light'] :is(h1, h2, h3) {
+  color: var(--onelondon-teal);
+}
+
+.page > header {
+  border-bottom: 3px solid var(--onelondon-cyan);
+}
+
+.site-title {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* The logo is not recoloured, so it needs a light panel to be readable in dark mode. */
+:root[data-theme='dark'] .site-title img {
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  background: white;
+}
+
+@media (max-width: 30rem) {
+  .site-title {
+    gap: 0.5rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .site-title img {
+    height: 1.4rem;
+  }
+}
