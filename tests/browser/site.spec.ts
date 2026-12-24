@@ -23,6 +23,13 @@ test('the list of pages is not empty', () => {
 });
 
 for (const path of pages) {
+  test(`${path} links to the accessibility statement`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Accessibility statement' }).click();
+    await expect(page).toHaveURL(/\/accessibility\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility statement');
+  });
+
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} passes accessibility checks in ${colorScheme} mode`, async ({ browser }) => {
       const context = await browser.newContext({ colorScheme });
@@ -37,13 +44,6 @@ for (const path of pages) {
       await context.close();
     });
   }
-
-  test(`${path} links to the accessibility statement`, async ({ page }) => {
-    await page.goto(path);
-    await page.getByRole('link', { name: 'Accessibility statement' }).click();
-    await expect(page).toHaveURL(/\/accessibility\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility statement');
-  });
 
   // 320 pixels is the narrowest width WCAG 2.2 AA asks for; 390 is a common phone.
   test(`${path} does not scroll sideways on a phone`, async ({ page }) => {
