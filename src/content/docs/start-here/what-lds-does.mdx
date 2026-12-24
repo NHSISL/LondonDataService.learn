@@ -3,12 +3,51 @@ title: What LDS does
 description: What the London Data Service does and who it serves.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
+The London Data Service (LDS) brings together health and care data from across London, puts it into a consistent form, and shares it securely with the NHS organisations that use it.
 
-<Placeholder issue={4}>
+## Why it exists
 
-- what the London Data Service (LDS) does
-- who it serves
-- how it relates to OneLondon
+Health and care services record information in different computer systems. Two GP practices can record the same blood pressure reading in two different ways, because their systems store data differently.
 
-</Placeholder>
+Without LDS, every organisation that wanted to study that data would have to work out those differences for itself. LDS does that work once, for everyone.
+
+## What it does
+
+LDS does three things:
+
+1. **Collects data** from the systems that GP practices and other services use.
+1. **Makes it consistent**, so that the same kind of information looks the same wherever it came from.
+1. **Shares it** with the organisations that are allowed to see it.
+
+The main result is the One London Integrated Data Set (OLIDS): one set of tables that holds data from different suppliers in the same shape.
+
+[Journey of a record](/LondonDataService.learn/platform/journey-of-a-record/) follows one record through each step.
+
+## Who it serves
+
+LDS serves London's integrated care boards (ICBs). An ICB is the NHS organisation that plans and pays for health services in its area.
+
+LDS calls an organisation that receives its data a **subscriber**. Analysts there use the data to understand the health of the people they serve and to plan services.
+
+## Who runs it
+
+LDS was formed by [OneLondon](https://www.onelondon.online/about/), a programme in which London's ICBs and their partners work together to join up health and care information. OneLondon is hosted by NHS North East London ICB.
+
+You will see both names:
+
+- **OneLondon** is the programme.
+- **London Data Service** is what we build.
+
+## What data engineers do here
+
+Data engineers write and look after the code that moves data through LDS: loading it, reshaping it, testing it and sharing it. Most of that code is SQL, and we use three main tools:
+
+- **Snowflake** is the database where the data is stored and processed.
+- **dbt** runs our SQL in the right order and tests the results.
+- **GitHub** stores the code, and is where we review each other's changes.
+
+You do not need to know these tools before you start.
+
+## Next
+
+Read [How the team works](/LondonDataService.learn/start-here/how-the-team-works/).

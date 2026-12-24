@@ -1,20 +1,53 @@
 ---
 title: How the team works
-description: Roles, meetings, where work is tracked and where to ask for help.
+description: Roles, meetings, how changes are made and where to ask for help.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
 import Todo from '@components/Todo.astro';
 
-<Placeholder issue={4}>
-
-- roles in the team
-- how work is planned and tracked
-- where to ask for help
-
-</Placeholder>
+## Who is in the team
 
 <Todo question="What roles are in the team?" />
+
+## When we meet
+
 <Todo question="What regular meetings are there?" />
+
+## How work is tracked
+
 <Todo question="Where is work tracked?" />
+
+## How a change is made
+
+All our code is on GitHub. Nobody changes the live code directly. Instead, a change goes through these steps:
+
+1. You make a **branch**: your own copy of the code to work in.
+1. You make the change and test it with made-up data.
+1. You open a **pull request**, which asks for your change to be added to the main code.
+1. A colleague reviews it. They may ask questions or suggest improvements.
+1. Once it is approved, it is **merged**, which means it becomes part of the main code.
+
+Everyone's work is reviewed, however experienced they are. Questions in a review are normal and are not a sign that you did something wrong.
+
+Some repositories do parts of this differently. [Review](/LondonDataService.learn/how-we-build/review/) and the other pages in "How we build" will explain where.
+
+## Keeping data safe
+
+LDS handles information about real people, so some rules always apply:
+
+- Never put patient data in code, GitHub issues, pull requests, chat messages or screenshots.
+- Never put passwords, keys or other login details in code.
+- Use made-up data in tests and examples.
+- If you think something has gone wrong, say so straight away.
+
+Your information governance training covers this in full.
+
+## Where to ask for help
+
 <Todo question="Where do people ask for help?" />
+
+If something on this site is wrong or unclear, [open an issue on GitHub](https://github.com/NHSISL/LondonDataService.learn/issues). Issues are public, so leave out anything sensitive.
+
+## Next
+
+Read [Your first week](/LondonDataService.learn/start-here/first-week/).
