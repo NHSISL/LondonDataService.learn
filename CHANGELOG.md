@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-24
+
+The early version of the site. "Start here" and "Understand the platform" are written; the other sections are placeholders.
+
 ### Added
 
 - OneLondon logo and colours, in light and dark mode (#3).
