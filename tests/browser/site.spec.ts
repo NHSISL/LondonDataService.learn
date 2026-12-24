@@ -38,6 +38,13 @@ for (const path of pages) {
     });
   }
 
+  test(`${path} links to the accessibility statement`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Accessibility statement' }).click();
+    await expect(page).toHaveURL(/\/accessibility\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility statement');
+  });
+
   // 320 pixels is the narrowest width WCAG 2.2 AA asks for; 390 is a common phone.
   test(`${path} does not scroll sideways on a phone`, async ({ page }) => {
     for (const width of [320, 390]) {

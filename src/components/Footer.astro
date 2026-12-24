@@ -1,0 +1,16 @@
+---
+// Starlight's footer, plus the link to the accessibility statement that every page needs.
+import Footer from '@astrojs/starlight/components/Footer.astro';
+
+const statement = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/accessibility/`;
+---
+
+<Footer />
+<p class="statement"><a href={statement}>Accessibility statement</a></p>
+
+<style>
+  .statement {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+  }
+</style>
