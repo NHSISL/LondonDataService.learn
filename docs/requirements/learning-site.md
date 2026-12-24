@@ -39,7 +39,8 @@ Version 1 is the whole site structure, with "Start here" and "Journey of a recor
 - **Structure:** Start here; Understand the platform; Understand the data; Get set up; First contribution; How we build; Glossary and links.
 - **GP suppliers:** EMIS and TPP are live. Medicus is described as agreed and planned, not live, with no date.
 - **Community and mental health:** "LDS also receives data from several community and mental health services, mostly through TPP extracts." Services are not named.
-- **Commissioning data:** the site says LDS also ingests commissioning data.
+- **Commissioning data:** national and local data comes through DSCRO, provided by NECS, and is copied into files. Azure Synapse reads them and works out which organisations may receive each record, and each organisation's share is loaded into Snowflake. The datasets are named on "Where data comes from". In 2027, `lds.core.engine` is planned to load this data straight into Snowflake. The site gives no more technical detail than this.
+- **Team:** all of LDS, by job title, with no numbers or names. Work is tracked in Azure Boards, and in GitHub issues for some repositories.
 - **OLIDS record journey (live):**
   1. A GP practice or service records care in EMIS or TPP.
   2. The supplier's extract arrives as files in cloud storage.

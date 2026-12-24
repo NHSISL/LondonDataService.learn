@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Who is in the team, how we meet and track work, and where to ask for help (#31).
+- The commissioning datasets LDS receives, how they reach subscribers, and the plan to load them straight into Snowflake (#31).
+
 ## [0.1.0] - 2026-12-24
 
 The early version of the site. "Start here" and "Understand the platform" are written; the other sections are placeholders.

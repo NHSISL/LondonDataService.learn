@@ -26,6 +26,8 @@ Today, each supplier's data has its own hand-written code to load it. LDS needs 
 
 With the engine, you describe a dataset in one settings file: its tables, its keys, and how the supplier tells us about changes. The engine then writes the loading code for you.
 
+In 2027, we plan to use the engine to load [commissioning data](/LondonDataService.learn/platform/journey-of-a-record/#commissioning-data) straight into Snowflake, without going through Azure Synapse.
+
 ### Keeping the full history
 
 The engine is designed to produce two tables from each source table:

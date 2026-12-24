@@ -4,7 +4,6 @@ description: How a record travels from a GP practice to the organisations that u
 ---
 
 import JourneyDiagram from '@components/JourneyDiagram.astro';
-import Todo from '@components/Todo.astro';
 
 This page follows one record through the London Data Service (LDS), from the GP practice that writes it to the organisation that uses it.
 
@@ -84,6 +83,13 @@ These repositories are private, so you need to be given access to open them.
 
 - **Community and mental health:** LDS also receives data from several community and mental health services, mostly through TPP extracts.
 - **Medicus:** this is a newer GP system. LDS has agreed to add it, but its data is not in OLIDS yet.
-- **Commissioning data:** LDS also ingests commissioning data. This is information that NHS organisations use to plan and pay for care.
 
-<Todo question="Which commissioning datasets are live today, and how do they reach Snowflake?" />
+### Commissioning data
+
+LDS also receives **commissioning data**, which NHS organisations use to plan and pay for care. Examples are hospital activity, emergency care and maternity services. [Where data comes from](/LondonDataService.learn/data/sources/) has the full list.
+
+It takes a different route from GP records:
+
+1. National and local data comes to LDS through the **Data Services for Commissioners Regional Office (DSCRO)**, a service provided by North of England Commissioning Support (NECS). LDS copies it into files.
+1. Azure Synapse, a Microsoft data platform, reads the files and works out which organisations may receive each record.
+1. Each organisation's share is loaded into Snowflake for it to use.

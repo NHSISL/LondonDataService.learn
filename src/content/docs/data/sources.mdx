@@ -3,11 +3,22 @@ title: Where data comes from
 description: The kinds of data LDS receives.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
+:::note[This page is not finished]
+It covers only commissioning data so far. Follow its progress in [issue 15 on GitHub](https://github.com/NHSISL/LondonDataService.learn/issues/15).
+:::
 
-<Placeholder issue={15}>
+## Commissioning data
 
-- the kinds of data LDS receives
-- who supplies it
+NHS organisations use commissioning data to plan and pay for care. The London Data Service (LDS) receives these datasets today:
 
-</Placeholder>
+| Kind of data | Datasets |
+| --- | --- |
+| Hospital care | Unified SUS (admitted patients and outpatients), Emergency Care Data Set (ECDS), Diagnostic Imaging Dataset (DIDS), Maternity Services Data Set (MSDS), Waiting List Minimum Data Set (WLMDS), Faster Data Flows (recent hospital data that has had little checking) |
+| Cancer | Cancer Waiting Times (CWT), rapid cancer registrations and cancer registrations from the National Disease Registration Service (NDRS) |
+| Community, mental health and social care | Community Services Data Set (CSDS), Mental Health Services Data Set (MHSDS), NHS Talking Therapies (formerly IAPT), Adult Social Care Client Level Data, All Age Continuing Care |
+| Prevention and medicines | Alcohol dependence, tobacco dependence, COVID-19 vaccinations, flu vaccinations, medicines dispensed in primary care |
+| People | Personal Demographics Service (PDS): demographics, residency and registration; births; deaths |
+| Contract monitoring | Patient level (PLCM), aggregate (ACM), drugs (DRPLCM) and devices (DEPLCM) |
+| Local data | Other data that London's commissioners have agreed to collect |
+
+[Journey of a record](/LondonDataService.learn/platform/journey-of-a-record/#commissioning-data) explains how this data reaches the organisations that use it.
