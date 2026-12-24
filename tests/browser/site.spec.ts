@@ -16,6 +16,9 @@ pages.push('404.html');
 // this button is ignored.
 const accepted = new Set(['label-content-name-mismatch: button[data-open-modal=""]']);
 
+// 320 pixels is the narrowest width WCAG 2.2 AA asks for; 390 is a common phone.
+const phoneWidths = [320, 390];
+
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test('the list of pages is not empty', () => {
@@ -38,9 +41,8 @@ for (const path of pages) {
     });
   }
 
-  // 320 pixels is the narrowest width WCAG 2.2 AA asks for; 390 is a common phone.
   test(`${path} does not scroll sideways on a phone`, async ({ page }) => {
-    for (const width of [320, 390]) {
+    for (const width of phoneWidths) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       const overflow = await page.evaluate(
@@ -50,6 +52,16 @@ for (const path of pages) {
     }
   });
 }
+
+test('the site title is not cut off on a phone', async ({ page }) => {
+  for (const width of phoneWidths) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('./');
+    const title = page.locator('.site-title span');
+    const hidden = await title.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(hidden, `at ${width} pixels wide`).toBeLessThanOrEqual(0);
+  }
+});
 
 test('search finds a page and opens it', async ({ page }) => {
   await page.goto('./');

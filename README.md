@@ -32,4 +32,4 @@ Merging to `main` does not publish anything yet. To publish, once the owner has 
 
 ## Licence
 
-[AGPL-3.0](LICENSE). Logos are not covered by this licence and belong to their owners.
+[AGPL-3.0](LICENSE). The OneLondon logo and icon are not covered by this licence and belong to their owner. They come from [OneLondon's website](https://www.onelondon.online/) and must not be altered.

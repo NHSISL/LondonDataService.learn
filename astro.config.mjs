@@ -13,6 +13,9 @@ export default defineConfig({
     starlight({
       title: 'Learn LDS data engineering',
       description: 'Get started in London Data Service data engineering.',
+      logo: { src: './src/assets/onelondon-logo.png', alt: 'OneLondon' },
+      favicon: '/favicon.png',
+      customCss: ['./src/styles/theme.css'],
       locales: { root: { label: 'English', lang: 'en-GB' } },
       social: [{ icon: 'github', label: 'GitHub', href: repo }],
       editLink: { baseUrl: `${repo}/edit/main/` },
