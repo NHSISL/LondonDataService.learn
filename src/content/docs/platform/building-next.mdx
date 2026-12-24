@@ -3,11 +3,67 @@ title: What we are building next
 description: Parts of the platform that are in development and not live yet.
 ---
 
-import Placeholder from '@components/Placeholder.astro';
+:::caution[In development]
+Nothing on this page is live yet, and it may change. For how data moves today, read [Journey of a record](/LondonDataService.learn/platform/journey-of-a-record/).
+:::
 
-<Placeholder issue={6}>
+The London Data Service (LDS) is building a new set of repositories. They are meant to make it quicker to add new kinds of data, and to do more of the preparation once so that every subscriber benefits.
 
-- the parts of the platform that are in development
-- how a record is intended to travel through them
+## The intended journey
 
-</Placeholder>
+| Step | What it is meant to do | Repository |
+| --- | --- | --- |
+| 1. Ingest | Load any dataset and keep its full history | `lds.core.engine` |
+| 2. Conform | Make data from different sources consistent | `lds.transform.conformed` |
+| 3. Define | Answer common questions about patients in one agreed way | `lds.datapoints` |
+| 4. Send out | Send data out of LDS | `LondonDataService.Egress` |
+
+These are being built alongside the repositories we use today, which carry on working in the meantime.
+
+## 1. Ingest: `lds.core.engine`
+
+Today, each supplier's data has its own hand-written code to load it. LDS needs to take in many more datasets, so writing code for each one would take too long.
+
+With the engine, you describe a dataset in one settings file: its tables, its keys, and how the supplier tells us about changes. The engine then writes the loading code for you.
+
+### Keeping the full history
+
+The engine is designed to produce two tables from each source table:
+
+- **`latest`** has one row for each record, showing how it is now.
+- **`continuum`** has one row for each version of a record, showing the period when that version was the latest.
+
+Tables like `continuum` are often called **type 2 slowly changing dimensions**, or SCD2.
+
+This is different from the "Sequenced" step in today's OLIDS repositories. That step marks which version is the latest, but does not work out when each earlier version stopped being the latest.
+
+### Why history matters: an example
+
+Unified SUS is a national dataset about hospital care, and it is used to work out payments. A payment is based on what the data said on an agreed date, called the **inclusion date**. Later corrections must not change it.
+
+Imagine a hospital stay, H1. The hospital first sends a price of £1,000, then corrects it to £1,200. These figures and dates are made up, and the table is simplified:
+
+| stay | price | valid_from | valid_to |
+| --- | --- | --- | --- |
+| H1 | £1,000 | 1 March | 20 March |
+| H1 | £1,200 | 20 March | |
+
+The empty `valid_to` means that version is still the latest.
+
+If the inclusion date is 15 March, the payment uses £1,000, because that was the latest version on that day. A table holding only the latest version would give £1,200, which is the wrong answer.
+
+## 2. Conform: `lds.transform.conformed`
+
+Even in OLIDS, some work is left to whoever uses the data, such as matching suppliers' codes to SNOMED CT, the standard set of clinical codes used in the NHS.
+
+The conformed layer is meant to do that work once. It will match the codes, correct dates by one agreed rule, and use the same patient identifier throughout. It starts with OLIDS, and other datasets will follow.
+
+## 3. Define: `lds.datapoints`
+
+"Does this person have diabetes, and since when?" sounds simple, but two analysts can answer it differently.
+
+In this repository, analysts across London will be able to write a definition once, as a dbt model, and share it. Everyone who uses it then gets the same answer from the same data.
+
+## 4. Send out: `LondonDataService.Egress`
+
+This will be a service for sending data out of LDS. It is at a very early stage.

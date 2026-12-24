@@ -6,9 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- OneLondon logo and colours, in light and dark mode (#3).
 - A workflow that publishes the site to GitHub Pages, only when started by hand (#9).
+- "What we are building next": the parts of the platform that are in development (#6).
 - The site structure, with a placeholder for every page, a visible `TODO` marker and `npm run todos` to list them (#1).
 - "Start here": what LDS does, how the team works, and a first-week checklist (#4).
 - "Journey of a record", with a diagram and a worked example, and "What OLIDS is" (#5).
 - Checks on every pull request: internal links, types, and a scan for credentials, valid NHS numbers and Snowflake account addresses (#1).
 - Browser checks on every pull request: search, phone layout, light and dark mode, and WCAG 2.2 AA accessibility rules (#2).
+- An accessibility statement, linked from every page (#7).
