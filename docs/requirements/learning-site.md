@@ -29,6 +29,8 @@ Version 1 is the whole site structure, with "Start here" and "Journey of a recor
 13. As a content author, I want simple instructions for running the site and adding a page, so that I can contribute without knowing Astro.
 14. As the site owner, I want unsafe content and broken links caught before merge, so that nothing sensitive or broken is published.
 15. As the site owner, I want to decide when the site goes live, so that nothing is published before sign-off.
+16. As someone who already knows some dbt, Git or Snowflake, I want to start at my own level, so that I do not repeat what I know.
+17. As a learner, I want to practise each skill and check my answer, so that I can work on my own with confidence.
 
 ## Implementation Decisions
 
@@ -36,7 +38,7 @@ Version 1 is the whole site structure, with "Start here" and "Journey of a recor
 
 - **Names:** "London Data Service (LDS)". OneLondon is the collaborative programme of London's integrated care boards (ICBs), hosted by North East London ICB; it formed LDS. OLIDS is the "One London Integrated Data Set". "OneLondon Data and Analytics Services" is not used. The site is titled "Learn LDS data engineering".
 - **Language:** British English, plain words, acronyms explained at first use.
-- **Structure:** Start here; Understand the platform; Understand the data; Get set up; First contribution; How we build; Glossary and links.
+- **Structure:** Start here; Understand the platform; Understand the data; Get set up; Learn dbt; Learn Git; Learn Snowflake; First contribution; How we build; Glossary and links. The three "Learn" sections come after version 1. "Get set up" covers only installing tools and getting access.
 - **GP suppliers:** EMIS and TPP are live. Medicus is described as agreed and planned, not live, with no date.
 - **Community and mental health:** "LDS also receives data from several community and mental health services, mostly through TPP extracts." Services are not named.
 - **Commissioning data:** national and local data comes through DSCRO, provided by NECS, and is copied into files. Azure Synapse reads them and works out which organisations may receive each record, and each organisation's share is loaded into Snowflake. The datasets are named on "Where data comes from". In 2027, `lds.core.engine` is planned to load this data straight into Snowflake. The site gives no more technical detail than this.
@@ -60,9 +62,23 @@ Version 1 is the whole site structure, with "Start here" and "Journey of a recor
 - **First-week checklist:** meet the team and your buddy; complete information governance training; get GitHub access with two-factor sign-in; request Snowflake access; install VS Code, Git and Python; read the record journey; run the practice project; open a first pull request.
 - **Setup instructions:** Windows first (VS Code and PowerShell), with short notes for Mac and Linux.
 
+### Skills sections (after version 1)
+
+These sections are for the whole team, from people new to a tool to people who use it every day. The aim is for everyone to be able to work independently.
+
+- **Order:** dbt, then Git, then Snowflake. Version 1 is launched first, and each section or level is its own release.
+- **Learn dbt** has three levels: foundation, intermediate and advanced. It ends with a longer task.
+- **Learn Git** explains how Git works. It shows each step in VS Code first, then the matching Git command.
+- **Learn Snowflake** is practised in an account that holds only made-up data and is separate from any real data. Learners also deploy the practice project there with dbt. The site never gives the account's name, address or roles.
+- **Starting dbt before Git:** "Get set up" gives the few Git commands needed to copy the practice project, and leaves the explanation to "Learn Git".
+- **Each lesson** says what the reader will be able to do and what to read first. It has a short explanation, a worked example, an exercise with a hidden answer, and a short quiz.
+- **Quizzes** give feedback straight away, work with a keyboard and screen reader, and save nothing.
+- **Trying it out:** colleagues at different levels try each section before it is released.
+- Lessons link to the official documentation instead of repeating it.
+
 ### Practice project (after version 1)
 
-A small fictional dbt project in this repository. Two made-up vet clinic systems feed one common model, mirroring how EMIS and TPP feed OLIDS. It runs on DuckDB. Learners work in their own fork, a colleague reviews, and they merge there. `LondonDataService.reference` and OLIDS_Share are then suggested for a first real contribution.
+A small fictional dbt project in this repository. Two made-up vet clinic systems feed one common model, mirroring how EMIS and TPP feed OLIDS. It runs on DuckDB, and later on the Snowflake practice account too. Learners work in their own fork, a colleague reviews, and they merge there. `LondonDataService.reference` and OLIDS_Share are then suggested for a first real contribution.
 
 ### Public content rules
 
@@ -81,7 +97,7 @@ Missing facts appear on the page as a visible `TODO`, and one command lists them
 
 - Astro Starlight, static output, Markdown and MDX. Node 26 (the current long-term support release), pinned, with a lockfile.
 - Served from `https://nhsisl.github.io/LondonDataService.learn/`, so every link must work under that base path.
-- No React in version 1: nothing in it needs interaction. No quizzes, certificates or progress tracking.
+- No React in version 1: nothing in it needs interaction. No certificates or progress tracking. Quizzes come with the skills sections.
 - The record journey diagram is static, works in light and dark mode, and has a full text equivalent.
 - OneLondon branding: the logo from OneLondon's website, unaltered, on a white panel in dark mode so it stays readable. The site says in text that OneLondon is hosted by NHS North East London ICB. The NHS logo is left out until its use beside OneLondon's is confirmed. Dark teal for links and headings; bright cyan for decoration only, as it is too pale for text. Logos are not covered by the repository's licence.
 - WCAG 2.2 AA, with an accessibility statement naming North East London ICB as the responsible organisation and `isl.support@nhs.net` as the contact.
@@ -89,7 +105,7 @@ Missing facts appear on the page as a visible `TODO`, and one command lists them
 
 ### Delivery
 
-- GitHub issues in this repository under the milestones "Version 1" and "After version 1". One pull request per issue, reviewed and merged by the owner.
+- GitHub issues in this repository under the milestones "Version 1", "Learn dbt", "Learn Git", "Learn Snowflake" and "After version 1". One pull request per issue, reviewed and merged by the owner.
 - Publishing a GitHub release publishes the site from that release's tag, which must be `vX.Y.Z`, on `main` and in the changelog. Merging to `main` publishes nothing. Pre-releases are ignored. An earlier release can be published again by hand.
 
 ## Testing Decisions
@@ -101,6 +117,8 @@ Tests check the built site as a reader meets it, served under its real base path
 - content checks: no credentials, no valid NHS numbers, no Snowflake account addresses
 
 Automated accessibility checks find only some problems, so launch includes a manual keyboard and screen reader check. Content checks support the owner's review; they do not replace it.
+
+Once the practice project exists, it and every dbt exercise answer also run on each pull request, on DuckDB with made-up data.
 
 ## Out of Scope
 
