@@ -1,0 +1,32 @@
+# Both clinics together. Test animals and unmatched records are still here, so they can be found.
+models:
+  - name: combined_animals
+    description: One row for each animal, with its species in words.
+    columns:
+      - name: animal_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+      - name: species
+        description: The species in words, or "unknown" if the clinic's code is not in the reference file.
+        data_tests:
+          - not_null
+
+  - name: combined_visits
+    description: One row for each visit.
+    columns:
+      - name: visit_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+      - name: animal_id
+        description: The animal the visit was for. From Wednesday, one visit is for an animal we were never sent.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('combined_animals'), field: animal_id}
+              config: {severity: warn}
+
+  - name: combined_weights
+    description: One row for each weight.
+    columns:
+      - name: weight_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]

@@ -1,0 +1,10 @@
+first_day,last_day,animal_id,clinic,name,species,born_month
+1,5,pawprint-A1,pawprint,Biscuit,cat,2021-06-01
+1,5,pawprint-A2,pawprint,Pepper,dog,2019-11-01
+1,3,pawprint-A3,pawprint,Clover,rabbit,2023-04-01
+4,5,pawprint-A3,pawprint,Clover,rabbit,2022-04-01
+2,5,pawprint-A4,pawprint,Maple,dog,2024-08-01
+1,5,riverside-101,riverside,Ziggy,dog,2020-02-01
+1,5,riverside-102,riverside,Olive,cat,2018-09-01
+1,5,riverside-103,riverside,Pickle,rabbit,2022-05-01
+3,5,riverside-104,riverside,Nugget,unknown,2023-10-01

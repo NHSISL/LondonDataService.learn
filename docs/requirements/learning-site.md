@@ -68,8 +68,10 @@ These sections are for the whole team, from people new to a tool to people who u
 
 - **Order:** dbt, then Git, then Snowflake. Version 1 is launched first, and each section or level is its own release.
 - **Learn dbt** has three levels: foundation, intermediate and advanced. It ends with a longer task.
+- **dbt version:** lessons use version 2, in its open source edition (`dbt-oss`). The practice project also works on version 1, which LDS repositories use, and lessons point out where the two differ.
+- **DuckDB first:** all the dbt lessons run on the learner's own computer. The same project is then deployed to Snowflake at the end of "Learn Snowflake".
 - **Learn Git** explains how Git works. It shows each step in VS Code first, then the matching Git command.
-- **Learn Snowflake** is practised in an account that holds only made-up data and is separate from any real data. Learners also deploy the practice project there with dbt. It is an existing account, and people ask the service desk for access. Learners deploy from VS Code with their own login, and automatic checks never connect to it. A short guide explains what the spending limit means in practice on the smallest warehouse size. The site never gives the account's name, address or roles.
+- **Learn Snowflake** is practised with made-up data only, in an account for internal staff. Learners also deploy the practice project there with dbt. It is an existing account, and people ask the service desk for access. Learners deploy from VS Code with their own login, and automatic checks never connect to it. A short guide explains what the spending limit means in practice on the smallest warehouse size. The site never gives the account's name, address or roles.
 - **Starting dbt before Git:** "Get set up" gives the few Git commands needed to copy the practice project, and leaves the explanation to "Learn Git".
 - **Each lesson** says what the reader will be able to do and what to read first. It has a short explanation, a worked example, an exercise with a hidden answer, and a short quiz.
 - **Quizzes** give feedback straight away, work with a keyboard and screen reader, and save nothing.
@@ -118,7 +120,7 @@ Tests check the built site as a reader meets it, served under its real base path
 
 Automated accessibility checks find only some problems, so launch includes a manual keyboard and screen reader check. Content checks support the owner's review; they do not replace it.
 
-Once the practice project exists, it and every dbt exercise answer also run on each pull request, on DuckDB with made-up data.
+The practice project, and every dbt exercise answer, run on pull requests that change them. They use DuckDB and made-up data, on Windows, Mac and Linux, and on dbt versions 1 and 2.
 
 ## Out of Scope
 

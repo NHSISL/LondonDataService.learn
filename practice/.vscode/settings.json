@@ -1,0 +1,6 @@
+{
+  // dbt version 2 ignores the project setting that turns off usage statistics, so it is set here too.
+  "terminal.integrated.env.windows": { "DBT_SEND_ANONYMOUS_USAGE_STATS": "false" },
+  "terminal.integrated.env.osx": { "DBT_SEND_ANONYMOUS_USAGE_STATS": "false" },
+  "terminal.integrated.env.linux": { "DBT_SEND_ANONYMOUS_USAGE_STATS": "false" }
+}

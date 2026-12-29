@@ -1,0 +1,4 @@
+# dbt version 1, which LDS repositories use. Only the automatic checks need this.
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+duckdb==2.0.1

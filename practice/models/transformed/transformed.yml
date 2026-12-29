@@ -1,0 +1,38 @@
+# The latest version of each record, in the same shape whichever clinic it came from.
+models:
+  - name: transformed_pawtrack_animals
+    description: One row for each of the clinic's animals. Deleted records are left out.
+    columns:
+      - name: animal_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+  - name: transformed_pawtrack_visits
+    description: One row for each of the clinic's visits. Deleted records are left out.
+    columns:
+      - name: visit_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+  - name: transformed_pawtrack_weights
+    description: One row for each of the clinic's weights. Deleted records are left out.
+    columns:
+      - name: weight_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+  - name: transformed_vetbase_animals
+    description: One row for each of the clinic's animals. Deleted records are left out.
+    columns:
+      - name: animal_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+  - name: transformed_vetbase_visits
+    description: One row for each of the clinic's visits. Deleted records are left out.
+    columns:
+      - name: visit_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]
+  - name: transformed_vetbase_weights
+    description: One row for each of the clinic's weights. Deleted records are left out.
+    columns:
+      - name: weight_id
+        description: The clinic, then the clinic's own reference.
+        data_tests: [unique, not_null]

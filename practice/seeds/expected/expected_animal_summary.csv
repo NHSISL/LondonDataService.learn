@@ -1,0 +1,17 @@
+first_day,last_day,animal_id,name,species,attended_visits,latest_weight_kg,latest_weighed_on
+1,1,pawprint-A1,Biscuit,cat,1,27.00,2026-03-02
+2,4,pawprint-A1,Biscuit,cat,2,7.20,2026-03-02
+5,5,pawprint-A1,Biscuit,cat,3,7.10,2026-03-06
+1,3,pawprint-A2,Pepper,dog,0,4.10,2026-03-02
+4,5,pawprint-A2,Pepper,dog,1,,
+1,2,pawprint-A3,Clover,rabbit,0,,
+3,5,pawprint-A3,Clover,rabbit,0,2.40,2026-03-02
+2,5,pawprint-A4,Maple,dog,1,18.30,2026-03-03
+1,3,riverside-101,Ziggy,dog,1,12.40,2026-03-02
+4,4,riverside-101,Ziggy,dog,1,12.60,2026-03-02
+5,5,riverside-101,Ziggy,dog,2,12.50,2026-03-06
+1,2,riverside-102,Olive,cat,0,4.20,2026-03-02
+3,5,riverside-102,Olive,cat,0,,
+1,1,riverside-103,Pickle,rabbit,0,,
+2,5,riverside-103,Pickle,rabbit,1,2.10,2026-03-03
+3,5,riverside-104,Nugget,unknown,0,,

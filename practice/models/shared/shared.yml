@@ -1,0 +1,114 @@
+models:
+  - name: animals
+    description: One row for each real animal, from either clinic. Test animals are left out.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - matches_expected:
+          arguments:
+            expected: ref('expected_animals')
+            columns: [animal_id, clinic, name, species, born_month]
+    columns:
+      - name: animal_id
+        description: The clinic, then the clinic's own reference for the animal.
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: clinic
+        description: The clinic that sent the record.
+        data_type: varchar
+      - name: name
+        description: The animal's name.
+        data_type: varchar
+      - name: species
+        description: The species in words, or "unknown" if the clinic's code is not in the reference file.
+        data_type: varchar
+      - name: born_month
+        description: The first day of the month the animal was born in.
+        data_type: date
+
+  - name: visits
+    description: One row for each visit by an animal in `animals`, whether or not the animal attended.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - matches_expected:
+          arguments:
+            expected: ref('expected_visits')
+            columns: [visit_id, animal_id, visit_at, reason, is_attended]
+    columns:
+      - name: visit_id
+        description: The clinic, then the clinic's own reference for the visit.
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: animal_id
+        description: The animal the visit was for.
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments: {to: ref('animals'), field: animal_id}
+      - name: visit_at
+        description: When the visit was due to start.
+        data_type: timestamp
+      - name: reason
+        description: Why the animal was visiting.
+        data_type: varchar
+      - name: is_attended
+        description: Whether the animal attended.
+        data_type: boolean
+
+  - name: weights
+    description: One row for each time an animal in `animals` was weighed.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - matches_expected:
+          arguments:
+            expected: ref('expected_weights')
+            columns: [weight_id, animal_id, weight_kg, weighed_on]
+    columns:
+      - name: weight_id
+        description: The clinic, then the clinic's own reference for the weight.
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: animal_id
+        description: The animal that was weighed.
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments: {to: ref('animals'), field: animal_id}
+      - name: weight_kg
+        description: The weight in kilograms.
+        data_type: decimal(6,2)
+      - name: weighed_on
+        description: The date the animal was weighed.
+        data_type: date
+
+  - name: animal_summary
+    description: One row for each animal in `animals`, with its visits counted and its latest weight.
+    config:
+      contract: {enforced: true}
+    data_tests:
+      - matches_expected:
+          arguments:
+            expected: ref('expected_animal_summary')
+            columns: [animal_id, name, species, attended_visits, latest_weight_kg, latest_weighed_on]
+    columns:
+      - name: animal_id
+        description: The animal.
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: name
+        description: The animal's name.
+        data_type: varchar
+      - name: species
+        description: The species in words.
+        data_type: varchar
+      - name: attended_visits
+        description: How many visits the animal attended.
+        data_type: integer
+      - name: latest_weight_kg
+        description: The most recent weight in kilograms. Empty if the animal has not been weighed.
+        data_type: decimal(6,2)
+      - name: latest_weighed_on
+        description: The date of the most recent weight.
+        data_type: date
