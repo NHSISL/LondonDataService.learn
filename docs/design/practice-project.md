@@ -74,7 +74,7 @@ Each exercise has a **starting point** and an **answer**, kept in folders named 
 
 The **final task** adds a third clinic. Its system sends nested JSON, and lists deletions in a separate file, so nothing learners have already built can simply be copied.
 
-For the lesson on speed, a model makes several million rows on the learner's computer. Nothing large is stored in the repository.
+For the lesson on speed, a model makes millions of rows on the learner's computer, so nothing large is stored in the repository. DuckDB made ten million simple rows in about three seconds, so the lesson also needs heavier work, such as large joins, to have something slow to fix.
 
 ## Where it lives
 
