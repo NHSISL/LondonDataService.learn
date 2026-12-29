@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A plan for the "Learn dbt", "Learn Git" and "Learn Snowflake" sections (#34).
+
 ## [0.2.0] - 2026-12-24
 
 ### Added
