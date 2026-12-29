@@ -69,7 +69,7 @@ These sections are for the whole team, from people new to a tool to people who u
 - **Order:** dbt, then Git, then Snowflake. Version 1 is launched first, and each section or level is its own release.
 - **Learn dbt** has three levels: foundation, intermediate and advanced. It ends with a longer task.
 - **Learn Git** explains how Git works. It shows each step in VS Code first, then the matching Git command.
-- **Learn Snowflake** is practised in an account that holds only made-up data and is separate from any real data. Learners also deploy the practice project there with dbt. The site never gives the account's name, address or roles.
+- **Learn Snowflake** is practised in an account that holds only made-up data and is separate from any real data. Learners also deploy the practice project there with dbt. It is an existing account, and people ask the service desk for access. Learners deploy from VS Code with their own login, and automatic checks never connect to it. A short guide explains what the spending limit means in practice on the smallest warehouse size. The site never gives the account's name, address or roles.
 - **Starting dbt before Git:** "Get set up" gives the few Git commands needed to copy the practice project, and leaves the explanation to "Learn Git".
 - **Each lesson** says what the reader will be able to do and what to read first. It has a short explanation, a worked example, an exercise with a hidden answer, and a short quiz.
 - **Quizzes** give feedback straight away, work with a keyboard and screen reader, and save nothing.
@@ -78,7 +78,7 @@ These sections are for the whole team, from people new to a tool to people who u
 
 ### Practice project (after version 1)
 
-A small fictional dbt project in this repository. Two made-up vet clinic systems feed one common model, mirroring how EMIS and TPP feed OLIDS. It runs on DuckDB, and later on the Snowflake practice account too. Learners work in their own fork, a colleague reviews, and they merge there. `LondonDataService.reference` and OLIDS_Share are then suggested for a first real contribution.
+The [design](../design/practice-project.md) has the detail. A small fictional dbt project in this repository. Two made-up vet clinic systems feed one common model, mirroring how EMIS and TPP feed OLIDS. It runs on DuckDB, and later on the Snowflake practice account too. Learners work in their own fork, a colleague reviews, and they merge there. `LondonDataService.reference` and OLIDS_Share are then suggested for a first real contribution.
 
 ### Public content rules
 
