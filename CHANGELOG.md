@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- A design for the practice project (#11).
 - A plan for the "Learn dbt", "Learn Git" and "Learn Snowflake" sections (#34).
 
 ## [0.2.0] - 2026-12-24
