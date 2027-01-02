@@ -1,0 +1,24 @@
+unit_tests:
+  - name: grams_become_kilograms
+    description: VetBase records weights in grams.
+    model: transformed_vetbase_weights
+    given:
+      - input: ref('sequenced_vetbase_weights')
+        rows:
+          - {weight_no: 1, pet_no: 7, weight_grams: 5300, is_latest: true, is_missing_from_latest_list: false}
+    expect:
+      rows:
+        - {weight_id: riverside-1, weight_kg: 5.30}
+
+  - name: older_and_deleted_versions_are_left_out
+    description: Only the latest version counts, and only if it has not been deleted.
+    model: transformed_pawtrack_weights
+    given:
+      - input: ref('sequenced_pawtrack_weights')
+        rows:
+          - {weight_ref: corrected, weight_kg: 27.00, is_latest: false, is_deleted: false}
+          - {weight_ref: corrected, weight_kg: 7.20, is_latest: true, is_deleted: false}
+          - {weight_ref: deleted, weight_kg: 4.10, is_latest: true, is_deleted: true}
+    expect:
+      rows:
+        - {weight_id: pawprint-corrected, weight_kg: 7.20}

@@ -1,0 +1,2 @@
+# dbt version 2, which the lessons use.
+dbt==2.0.20

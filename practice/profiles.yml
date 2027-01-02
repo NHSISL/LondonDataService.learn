@@ -1,0 +1,8 @@
+# DuckDB keeps the whole database in one file on your computer, so there is nothing secret here.
+vet_clinics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: vet_clinics.duckdb
+      threads: 4

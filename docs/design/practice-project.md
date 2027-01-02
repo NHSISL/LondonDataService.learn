@@ -1,6 +1,6 @@
 # Design: the practice project
 
-Status: for review. Issue: [11](https://github.com/NHSISL/LondonDataService.learn/issues/11).
+Status: agreed. Issue: [11](https://github.com/NHSISL/LondonDataService.learn/issues/11).
 
 ## What it is for
 
@@ -38,7 +38,7 @@ One small reference file turns each system's species codes into the same words.
 The files hold five daily deliveries, Monday to Friday. A setting called `practice_day` says how many have arrived:
 
 ```sh
-dbt build --vars "practice_day: 2"
+dbt build --select path:models --vars "practice_day: 2"
 ```
 
 Learners move through the week and watch the tables change. This teaches incremental models without needing anything to deliver files.
@@ -82,7 +82,7 @@ For the lesson on speed, a model makes millions of rows on the learner's compute
 practice/
   dbt_project.yml   settings
   profiles.yml      DuckDB connection, with nothing secret in it
-  requirements.txt  exact versions of dbt and DuckDB
+  requirements.txt  the exact version of dbt
   seeds/            the five days of data, and expected results
   models/           one folder for each layer
   macros/           code that differs between DuckDB and Snowflake
@@ -92,23 +92,20 @@ practice/
 
 ## Tools
 
-- **Python 3.13 and dbt Core 1.12**, pinned to exact versions. LDS repositories use Python 3.13 and dbt Core 1.11 or 1.12. dbt version 2 is now what new installations get by default, so the setup steps must ask for our version.
+- **Python 3.13 and dbt version 2**, in the full `dbt` edition, pinned to an exact version. It is free, but has its own licence. The automatic checks also run dbt Core 1.12, because LDS repositories use version 1.
 - **DuckDB** for all exercises and all automatic checks.
 - **Snowflake** only when a person deploys from VS Code. Each learner uses their own login and their own schema. Automatic checks never connect to Snowflake.
 
-## What has been tried
+## Decisions
 
-A rough version with the weights tables ran on DuckDB. Over the five days:
+1. The vet clinic story is right for the whole team.
+1. The layers use LDS's names. Lessons also explain the common dbt names (`staging`, `intermediate`, `marts`).
+1. Lessons use dbt version 2, and the project also works on version 1.
 
-- the correction, deletion and late record gave the right result for each day
-- the record delivered twice appeared once
-- rebuilding from nothing gave the same result as going day by day
-- a unit test ran, and a model made ten million rows
+## Good to know
 
-Not tried yet: Snowflake, Windows, and the other tables.
-
-## To decide
-
-1. Is a vet clinic story right for the whole team?
-1. Should the layers use LDS's names, as above, or the common dbt names (`staging`, `intermediate`, `marts`)?
-1. Should the project stay on dbt version 1, to match LDS repositories?
+- Run `dbt seed` first, then `dbt build --select path:models`. A plain `dbt build` can read the raw tables before they are loaded, because dbt does not know that a source comes from a seed.
+- Do not use `--exclude resource_type:seed` instead. It also leaves out every test that compares a table with its expected results.
+- dbt version 2 ignores `send_anonymous_usage_stats` in `dbt_project.yml`. Only the `DBT_SEND_ANONYMOUS_USAGE_STATS` environment variable turns usage statistics off.
+- dbt version 2 downloads its DuckDB driver the first time it runs. After that, it works without the internet.
+- The full edition adds a linter (`dbt lint`) and checks for wrong columns and types before anything runs (`dbt compile --static-analysis strict`). `dbt-oss` has neither.

@@ -129,3 +129,5 @@ Use React only where a reader needs to interact with something. Prefer Astro com
 | `npm run test:browser` | Accessibility, phone layout, light and dark mode, and search. Run `npm run build` first |
 
 `npm run check` runs them all, in this order. So does every pull request.
+
+The [practice project](practice/README.md) has its own checks, which run when a pull request changes it.

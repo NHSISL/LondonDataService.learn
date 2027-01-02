@@ -1,0 +1,11 @@
+first_day,last_day,visit_id,animal_id,visit_at,reason,is_attended
+1,5,pawprint-V1,pawprint-A1,2026-03-02 09:00:00,Check-up,true
+1,3,pawprint-V2,pawprint-A2,2026-03-02 10:00:00,Vaccination,false
+4,5,pawprint-V2,pawprint-A2,2026-03-02 10:00:00,Vaccination,true
+2,5,pawprint-V3,pawprint-A4,2026-03-03 11:30:00,Check-up,true
+2,5,pawprint-V4,pawprint-A1,2026-03-03 15:00:00,Weight check,true
+5,5,pawprint-V6,pawprint-A1,2026-03-06 09:00:00,Weight check,true
+1,5,riverside-501,riverside-101,2026-03-02 09:30:00,Check-up,true
+1,5,riverside-502,riverside-102,2026-03-02 14:00:00,Dental,false
+2,5,riverside-503,riverside-103,2026-03-03 10:00:00,Vaccination,true
+5,5,riverside-504,riverside-101,2026-03-06 16:00:00,Weight check,true

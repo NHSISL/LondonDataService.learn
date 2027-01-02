@@ -1,0 +1,22 @@
+# `dbt seed` loads these tables. They stand in for data that a supplier would deliver.
+sources:
+  - name: pawtrack
+    description: PawTrack, the system at Pawprint Vets. It sends only new and changed records, and marks deleted ones.
+    schema: "{{ target.schema }}_raw"
+    tables:
+      - name: pawtrack_animals
+        description: One row for each version of an animal.
+      - name: pawtrack_visits
+        description: One row for each version of a visit.
+      - name: pawtrack_weights
+        description: One row for each version of a weight.
+  - name: vetbase
+    description: VetBase, the system at Riverside Vets. It sends its full list every day, so a deleted record is one that stops appearing.
+    schema: "{{ target.schema }}_raw"
+    tables:
+      - name: vetbase_pets
+        description: One row for each animal, each day.
+      - name: vetbase_appointments
+        description: One row for each visit, each day.
+      - name: vetbase_weights
+        description: One row for each weight, each day.

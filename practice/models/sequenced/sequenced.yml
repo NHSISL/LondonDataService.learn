@@ -1,0 +1,56 @@
+# Every version of each record that has arrived so far, with the latest one marked.
+models:
+  - name: sequenced_pawtrack_animals
+    description: Every version of each record in `pawtrack_animals`, with types tidied and the latest version marked.
+    columns:
+      - name: animal_ref
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}
+  - name: sequenced_pawtrack_visits
+    description: Every version of each record in `pawtrack_visits`, with types tidied and the latest version marked.
+    columns:
+      - name: visit_ref
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}
+  - name: sequenced_pawtrack_weights
+    description: Every version of each record in `pawtrack_weights`, with types tidied and the latest version marked.
+    columns:
+      - name: weight_ref
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}
+  - name: sequenced_vetbase_pets
+    description: Every version of each record in `vetbase_pets`, with types tidied and the latest version marked.
+    columns:
+      - name: pet_no
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}
+  - name: sequenced_vetbase_appointments
+    description: Every version of each record in `vetbase_appointments`, with types tidied and the latest version marked.
+    columns:
+      - name: appt_no
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}
+  - name: sequenced_vetbase_weights
+    description: Every version of each record in `vetbase_weights`, with types tidied and the latest version marked.
+    columns:
+      - name: weight_no
+        description: The clinic's own reference.
+        data_tests:
+          - not_null
+          - unique:
+              config: {where: is_latest}

@@ -1,0 +1,7 @@
+delivery_day,animal_ref,name,species,birth_month,is_test,changed_at,is_deleted
+1,A1,Biscuit,cat,2021-06,false,2026-03-02 08:50:00,false
+1,A2,Pepper,dog,2019-11,false,2026-03-02 09:50:00,false
+1,A3,Clover,rabbit,2023-04,false,2026-03-02 10:30:00,false
+1,A9,Test Test,cat,2020-01,true,2026-03-02 11:50:00,false
+2,A4,Maple,dog,2024-08,false,2026-03-03 11:20:00,false
+4,A3,Clover,rabbit,2022-04,false,2026-03-05 16:10:00,false

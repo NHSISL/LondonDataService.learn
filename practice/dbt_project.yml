@@ -1,0 +1,129 @@
+name: vet_clinics
+version: 1.0.0
+profile: vet_clinics
+require-dbt-version: [">=1.12.0", "<3.0.0"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # How many of the week's five deliveries have arrived: 1 is Monday, 5 is Friday.
+  practice_day: 5
+
+models:
+  vet_clinics:
+    +materialized: table
+    sequenced:
+      +schema: sequenced
+    transformed:
+      +schema: transformed
+    combined:
+      +schema: combined
+    shared:
+      +schema: shared
+
+# Types are set for every column, so that each database and version of dbt reads the files alike.
+seeds:
+  vet_clinics:
+    pawtrack:
+      +schema: raw
+      pawtrack_animals:
+        +column_types:
+          delivery_day: integer
+          animal_ref: varchar
+          name: varchar
+          species: varchar
+          birth_month: varchar
+          is_test: boolean
+          changed_at: timestamp
+          is_deleted: boolean
+      pawtrack_visits:
+        +column_types:
+          delivery_day: integer
+          visit_ref: varchar
+          animal_ref: varchar
+          visit_at: timestamp
+          reason: varchar
+          outcome: varchar
+          changed_at: timestamp
+          is_deleted: boolean
+      pawtrack_weights:
+        +column_types:
+          delivery_day: integer
+          weight_ref: varchar
+          animal_ref: varchar
+          weight_kg: decimal(6,2)
+          weighed_on: date
+          changed_at: timestamp
+          is_deleted: boolean
+    vetbase:
+      +schema: raw
+      vetbase_pets:
+        +column_types:
+          delivery_day: integer
+          pet_no: integer
+          pet_name: varchar
+          species_code: varchar
+          born: varchar
+          test_flag: varchar
+      vetbase_appointments:
+        +column_types:
+          delivery_day: integer
+          appt_no: integer
+          pet_no: integer
+          appt_date: varchar
+          appt_time: varchar
+          reason_text: varchar
+          did_not_attend: varchar
+      vetbase_weights:
+        +column_types:
+          delivery_day: integer
+          weight_no: integer
+          pet_no: integer
+          weight_grams: integer
+          weight_date: varchar
+    reference:
+      +schema: reference
+      species_codes:
+        +column_types:
+          clinic: varchar
+          source_code: varchar
+          species: varchar
+    expected:
+      +schema: expected
+      expected_animals:
+        +column_types:
+          first_day: integer
+          last_day: integer
+          animal_id: varchar
+          clinic: varchar
+          name: varchar
+          species: varchar
+          born_month: date
+      expected_visits:
+        +column_types:
+          first_day: integer
+          last_day: integer
+          visit_id: varchar
+          animal_id: varchar
+          visit_at: timestamp
+          reason: varchar
+          is_attended: boolean
+      expected_weights:
+        +column_types:
+          first_day: integer
+          last_day: integer
+          weight_id: varchar
+          animal_id: varchar
+          weight_kg: decimal(6,2)
+          weighed_on: date
+      expected_animal_summary:
+        +column_types:
+          first_day: integer
+          last_day: integer
+          animal_id: varchar
+          name: varchar
+          species: varchar
+          attended_visits: integer
+          latest_weight_kg: decimal(6,2)
+          latest_weighed_on: date
