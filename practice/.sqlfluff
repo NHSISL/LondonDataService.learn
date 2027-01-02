@@ -1,0 +1,6 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+# RF04: "name" is the natural word for an animal's name, and both databases accept it.
+# ST06: columns follow the order a reader needs, with the id first, even when it is calculated.
+exclude_rules = RF04, ST06

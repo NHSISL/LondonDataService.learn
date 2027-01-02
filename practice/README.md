@@ -24,6 +24,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+This installs dbt version 2. It is free to use under the [dbt Product Licensing Agreement](https://www.getdbt.com/dbt-product-license-agreement). Downloading it means you agree to those terms.
+
 Then load the data, and build and test the models:
 
 ```sh
@@ -56,10 +58,19 @@ From day 3 there is one warning, because a visit arrives for an animal we were n
 | `models/combined` | Both clinics together |
 | `models/shared` | The finished tables |
 
+## Check your SQL before you run it
+
+```sh
+dbt lint
+dbt compile --static-analysis strict
+```
+
+The first checks that your SQL is laid out consistently. The second finds mistakes such as a misspelt column, without building anything.
+
 ## Check every day at once
 
 ```sh
 python check_every_day.py
 ```
 
-Every pull request that changes this folder runs this on Windows, Mac and Linux.
+Every pull request that changes this folder runs this on Windows, Mac and Linux, and checks the SQL too.

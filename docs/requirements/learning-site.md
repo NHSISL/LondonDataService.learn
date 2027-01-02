@@ -68,7 +68,7 @@ These sections are for the whole team, from people new to a tool to people who u
 
 - **Order:** dbt, then Git, then Snowflake. Version 1 is launched first, and each section or level is its own release.
 - **Learn dbt** has three levels: foundation, intermediate and advanced. It ends with a longer task.
-- **dbt version:** lessons use version 2, in its open source edition (`dbt-oss`). The practice project also works on version 1, which LDS repositories use, and lessons point out where the two differ.
+- **dbt version:** lessons use version 2, in the full `dbt` edition. It is free, but has [its own licence](https://www.getdbt.com/dbt-product-license-agreement), which also covers dbt's VS Code extension. The open source edition, `dbt-oss`, is the fallback. The practice project also works on version 1, which LDS repositories use, and lessons point out where the two differ.
 - **DuckDB first:** all the dbt lessons run on the learner's own computer. The same project is then deployed to Snowflake at the end of "Learn Snowflake".
 - **Learn Git** explains how Git works. It shows each step in VS Code first, then the matching Git command.
 - **Learn Snowflake** is practised with made-up data only, in an account for internal staff. Learners also deploy the practice project there with dbt. It is an existing account, and people ask the service desk for access. Learners deploy from VS Code with their own login, and automatic checks never connect to it. A short guide explains what the spending limit means in practice on the smallest warehouse size. The site never gives the account's name, address or roles.

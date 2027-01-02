@@ -1,2 +1,2 @@
 # dbt version 2, which the lessons use.
-dbt-oss==2.0.15
+dbt==2.0.20

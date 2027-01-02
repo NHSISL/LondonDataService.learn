@@ -92,7 +92,7 @@ practice/
 
 ## Tools
 
-- **Python 3.13 and dbt version 2**, in its open source edition (`dbt-oss`), pinned to an exact version. The automatic checks also run dbt Core 1.12, because LDS repositories use version 1.
+- **Python 3.13 and dbt version 2**, in the full `dbt` edition, pinned to an exact version. It is free, but has its own licence. The automatic checks also run dbt Core 1.12, because LDS repositories use version 1.
 - **DuckDB** for all exercises and all automatic checks.
 - **Snowflake** only when a person deploys from VS Code. Each learner uses their own login and their own schema. Automatic checks never connect to Snowflake.
 
@@ -107,4 +107,5 @@ practice/
 - Run `dbt seed` first, then `dbt build --select path:models`. A plain `dbt build` can read the raw tables before they are loaded, because dbt does not know that a source comes from a seed.
 - Do not use `--exclude resource_type:seed` instead. It also leaves out every test that compares a table with its expected results.
 - dbt version 2 ignores `send_anonymous_usage_stats` in `dbt_project.yml`. Only the `DBT_SEND_ANONYMOUS_USAGE_STATS` environment variable turns usage statistics off.
-- dbt version 2 downloads its DuckDB driver the first time it runs.
+- dbt version 2 downloads its DuckDB driver the first time it runs. After that, it works without the internet.
+- The full edition adds a linter (`dbt lint`) and checks for wrong columns and types before anything runs (`dbt compile --static-analysis strict`). `dbt-oss` has neither.
